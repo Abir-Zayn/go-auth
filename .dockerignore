@@ -1,0 +1,36 @@
+# Binaries
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+go-auth.exe
+
+# Test files
+*_test.go
+
+# IDE and editor files
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Git
+.git/
+.gitignore
+
+# Docker
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# Environment (will be passed via docker-compose)
+.env
+
+# Documentation
+*.md
+LICENSE
+
+# Temporary files
+tmp/
+*.log
