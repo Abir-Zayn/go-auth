@@ -71,7 +71,7 @@ func Login(c *gin.Context) {
 	initializers.DB.First(&user, "email = ?", body.Email)
 
 	//look up requested user
-	if user.ID == 0 {
+	if user.ID.String() == "00000000-0000-0000-0000-000000000000" {
 		c.JSON(http.StatusBadRequest, gin.H{
 			"error": "Invalid email or password",
 		})
@@ -90,7 +90,7 @@ func Login(c *gin.Context) {
 
 	// generate a jwt auth_token
 	auth_token := jwt.NewWithClaims(jwt.SigningMethodHS256, jwt.MapClaims{
-		"sub": user.ID,
+		"sub": user.ID.String(),
 		"exp": time.Now().Add(time.Hour * 24 * 7).Unix(),
 	})
 
@@ -109,4 +109,20 @@ func Login(c *gin.Context) {
 		"auth_token": tokenString,
 	})
 
+}
+
+func Validate(c *gin.Context) {
+	// Get authenticated user from context (set by RequireAuth middleware)
+	userInterface, _ := c.Get("user")
+	user := userInterface.(models.User)
+
+	// Return user info to confirm authentication
+	c.JSON(http.StatusOK, gin.H{
+		"message": "User Logged In",
+		"user": gin.H{
+			"id":    user.ID,
+			"email": user.Email,
+			"name":  user.Name,
+		},
+	})
 }

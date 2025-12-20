@@ -27,3 +27,14 @@ Changelog 0.4
   "password":"hellorabbit121"
 } ```
 
+
+Changelog 0.5
+- Added UUID 
+- Added Middleware
+- Data flow 
+  - Login -> Validate user(Middleware) -> get user id -> show profile ,
+  - RequireOwnership ensures the authenticated user can only access their own profile
+
+- Modified user model 
+
+

@@ -3,6 +3,8 @@ package main
 import (
 	"go-auth/controllers"
 	"go-auth/initializers"
+	"go-auth/middleware"
+	"os"
 
 	"github.com/gin-gonic/gin"
 )
@@ -22,10 +24,16 @@ func main() {
 		})
 	})
 
+	// Public routes (no authentication required)
 	router.POST("/signup", controllers.Signup)
 	router.POST("/login", controllers.Login)
 
-	router.Run() // listen and serve on
+	// Protected route to validate token
+	router.GET("/validate", middleware.RequireAuth, controllers.Validate)
+
+	// Protected profile routes 
+	router.GET("/getuser/:id", middleware.RequireAuth, middleware.RequireOwnership, controllers.GetUser)
+	router.PUT("/updateProfile/:id", middleware.RequireAuth, middleware.RequireOwnership, controllers.UpdateProfile)
+
+	router.Run(":" + os.Getenv("PORT")) 
 }
-
-

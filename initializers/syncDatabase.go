@@ -8,6 +8,6 @@ import (
 func SyncDatabase() {
 	err := DB.AutoMigrate(&models.User{})
 	if err != nil {
-		log.Printf("Migration warning: %v", err)
+		log.Fatalf("Migration failed: %v", err)
 	}
 }
